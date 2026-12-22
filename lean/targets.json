@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-113525-A00F-ZhanLongestPathCycleSharpnessExamples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "1bd159d72a32e1e46f6ff0e5098f3ddce760434bbcbac2c741eb646cab4f2060",
+      "source": {
+        "revision": "5d9fd446efbc61f14e36da711835a9d95d2370f8",
+        "path": "README.md",
+        "sha256": "004b637738b1bf179a45cb5564e792917b0f154335d93243672cd5324c76c7cd",
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 3, sharpness examples, pages 7 and 8",
+        "prior_credit": "Xingzhi Zhan gave both examples and their proof in Section 3 of arXiv preprint 2612.14683, version 1."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$, let $G$ be the complete bipartite graph $K_{k,2k+1}$ with parts $A$ of size $k$ and $B$ of size $2k+1$, and let $G'$ be obtained from $G$ by adding one edge between two vertices of $A$. Each of $G$ and $G'$ is $k$-connected but not $(k+1)$-connected; in each, every longest path and every longest cycle has exactly $2k$ edges and contains every vertex of $A$; in each, some longest path and some longest cycle have exactly the vertices of $A$ in common; and $G'$ is not bipartite.",
+          "title": "Sharpness examples for common vertices of a longest path and a longest cycle",
+          "value": "The examples show that the bound in the conjecture is best possible, also outside bipartite graphs."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，设 $G$ 为完全二部图 $K_{k,2k+1}$，其两部分 $A$、$B$ 分别有 $k$ 个和 $2k+1$ 个顶点，并设 $G'$ 由 $G$ 在 $A$ 的两个顶点之间添加一条边得到。则 $G$ 与 $G'$ 都是 $k$ 连通而非 $k+1$ 连通的；在每个图中，每条最长路与每条最长圈都恰有 $2k$ 条边且包含 $A$ 的全部顶点；在每个图中，存在一条最长路与一条最长圈，其公共顶点恰为 $A$ 的顶点；并且 $G'$ 不是二部图。",
+          "title": "最长路与最长圈公共顶点数的紧性例子",
+          "value": "这些例子表明猜想中的界是最好的，在非二部图中也是如此。"
+        }
+      }
+    }
+  }
 }
