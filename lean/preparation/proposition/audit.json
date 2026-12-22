@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k equal to two the new edge forms a triangle and both graphs still admit a length four path and a four-cycle.",
+      "clause": "graphs",
+      "conclusion": "Both connectivities are exactly k, both maximal lengths are twice k, the core is forced and realizable as the precise intersection. The extra edge obstructs two coloring.",
+      "definitions": "SharpFor counts edges for lengths and uses the image of the small summand as the common vertex set.",
+      "dependencies": "Deletion of the small part separates the large vertices. Independence bounds the lengths, and alternating walks give equality.",
+      "hypotheses": "The optional edge has distinct endpoints zero and one in the small part, available since k is at least two.",
+      "nonvacuity": "Disjoint choices of k plus one and k vertices in the larger part realize the required witness pair.",
+      "quantifiers": "Every k at least two and both explicit graphs are included. Universal extremal claims are separated from existence of a pair.",
+      "scope_and_credit": "Section 3 spans pages seven and eight including the last assertion on forced membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to two the new edge forms a triangle and both graphs still admit a length four path and a four-cycle.",
+      "clause": "added-edge",
+      "conclusion": "Both connectivities are exactly k, both maximal lengths are twice k, the core is forced and realizable as the precise intersection. The extra edge obstructs two coloring.",
+      "definitions": "SharpFor counts edges for lengths and uses the image of the small summand as the common vertex set.",
+      "dependencies": "Deletion of the small part separates the large vertices. Independence bounds the lengths, and alternating walks give equality.",
+      "hypotheses": "The optional edge has distinct endpoints zero and one in the small part, available since k is at least two.",
+      "nonvacuity": "Disjoint choices of k plus one and k vertices in the larger part realize the required witness pair.",
+      "quantifiers": "Every k at least two and both explicit graphs are included. Universal extremal claims are separated from existence of a pair.",
+      "scope_and_credit": "Section 3 spans pages seven and eight including the last assertion on forced membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to two the new edge forms a triangle and both graphs still admit a length four path and a four-cycle.",
+      "clause": "nonbipartite",
+      "conclusion": "Both connectivities are exactly k, both maximal lengths are twice k, the core is forced and realizable as the precise intersection. The extra edge obstructs two coloring.",
+      "definitions": "SharpFor counts edges for lengths and uses the image of the small summand as the common vertex set.",
+      "dependencies": "Deletion of the small part separates the large vertices. Independence bounds the lengths, and alternating walks give equality.",
+      "hypotheses": "The optional edge has distinct endpoints zero and one in the small part, available since k is at least two.",
+      "nonvacuity": "Disjoint choices of k plus one and k vertices in the larger part realize the required witness pair.",
+      "quantifiers": "Every k at least two and both explicit graphs are included. Universal extremal claims are separated from existence of a pair.",
+      "scope_and_credit": "Section 3 spans pages seven and eight including the last assertion on forced membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to two the new edge forms a triangle and both graphs still admit a length four path and a four-cycle.",
+      "clause": "connectivity",
+      "conclusion": "Both connectivities are exactly k, both maximal lengths are twice k, the core is forced and realizable as the precise intersection. The extra edge obstructs two coloring.",
+      "definitions": "SharpFor counts edges for lengths and uses the image of the small summand as the common vertex set.",
+      "dependencies": "Deletion of the small part separates the large vertices. Independence bounds the lengths, and alternating walks give equality.",
+      "hypotheses": "The optional edge has distinct endpoints zero and one in the small part, available since k is at least two.",
+      "nonvacuity": "Disjoint choices of k plus one and k vertices in the larger part realize the required witness pair.",
+      "quantifiers": "Every k at least two and both explicit graphs are included. Universal extremal claims are separated from existence of a pair.",
+      "scope_and_credit": "Section 3 spans pages seven and eight including the last assertion on forced membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to two the new edge forms a triangle and both graphs still admit a length four path and a four-cycle.",
+      "clause": "longest",
+      "conclusion": "Both connectivities are exactly k, both maximal lengths are twice k, the core is forced and realizable as the precise intersection. The extra edge obstructs two coloring.",
+      "definitions": "SharpFor counts edges for lengths and uses the image of the small summand as the common vertex set.",
+      "dependencies": "Deletion of the small part separates the large vertices. Independence bounds the lengths, and alternating walks give equality.",
+      "hypotheses": "The optional edge has distinct endpoints zero and one in the small part, available since k is at least two.",
+      "nonvacuity": "Disjoint choices of k plus one and k vertices in the larger part realize the required witness pair.",
+      "quantifiers": "Every k at least two and both explicit graphs are included. Universal extremal claims are separated from existence of a pair.",
+      "scope_and_credit": "Section 3 spans pages seven and eight including the last assertion on forced membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to two the new edge forms a triangle and both graphs still admit a length four path and a four-cycle.",
+      "clause": "shared",
+      "conclusion": "Both connectivities are exactly k, both maximal lengths are twice k, the core is forced and realizable as the precise intersection. The extra edge obstructs two coloring.",
+      "definitions": "SharpFor counts edges for lengths and uses the image of the small summand as the common vertex set.",
+      "dependencies": "Deletion of the small part separates the large vertices. Independence bounds the lengths, and alternating walks give equality.",
+      "hypotheses": "The optional edge has distinct endpoints zero and one in the small part, available since k is at least two.",
+      "nonvacuity": "Disjoint choices of k plus one and k vertices in the larger part realize the required witness pair.",
+      "quantifiers": "Every k at least two and both explicit graphs are included. Universal extremal claims are separated from existence of a pair.",
+      "scope_and_credit": "Section 3 spans pages seven and eight including the last assertion on forced membership.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "57f8840f1ef11e422b40a19762a10cc05de8ac4efb90bd66af4a5043e73fcc3d",
+  "repository": "lean4human/L4H-20261222-113525-A00F-ZhanLongestPathCycleSharpnessExamples",
+  "reviewer_operation": "site-review-fYhxDE8028olaW4BiqzdosEDrlRqsCbSp3Q8mCfkUBY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Every k at least two and both explicit graphs are included. Universal extremal claims are separated from existence of a pair. SharpFor counts edges for lengths and uses the image of the small summand as the common vertex set. The optional edge has distinct endpoints zero and one in the small part, available since k is at least two. Both connectivities are exactly k, both maximal lengths are twice k, the core is forced and realizable as the precise intersection. The extra edge obstructs two coloring.",
+  "source_digest": "004b637738b1bf179a45cb5564e792917b0f154335d93243672cd5324c76c7cd",
+  "target_id": "proposition"
+}

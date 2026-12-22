@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For the bipartite example, take the complete bipartite graph $G = K_{k,2k+1}$",
+      "id": "graphs",
+      "lean_fragment": "∀ k : ℕ, ∀ hk : 2 ≤ k,\n    ZhanLongest.SharpFor k (completeBipartiteGraph (Fin k) (Fin (2 * k + 1))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the nonbipartite example, add the single edge $a_1a_2$ to $G$.",
+      "id": "added-edge",
+      "lean_fragment": "ZhanLongest.SharpFor k (completeBipartiteGraph (Fin k) (Fin (2 * k + 1)) ⊔\n      SimpleGraph.edge (Sum.inl ⟨0, by omega⟩) (Sum.inl ⟨1, by omega⟩))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This creates the triangle $a_1a_2b_0a_1$.",
+      "id": "nonbipartite",
+      "lean_fragment": "¬ (completeBipartiteGraph (Fin k) (Fin (2 * k + 1)) ⊔\n      SimpleGraph.edge (Sum.inl ⟨0, by omega⟩) (Sum.inl ⟨1, by omega⟩)).Colorable 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both graphs have connectivity exactly $k$.",
+      "id": "connectivity",
+      "lean_fragment": "ZhanLongest.IsKConnected H k ∧ ¬ ZhanLongest.IsKConnected H (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every detour and every cummerbund must therefore contain all of $A$.",
+      "id": "longest",
+      "lean_fragment": "(∀ (a b : Fin k ⊕ Fin (2 * k + 1)) (P : H.Walk a b), ZhanLongest.IsDetour P →\n    P.length = 2 * k ∧ ∀ x : Fin k, Sum.inl x ∈ P.support) ∧\n  (∀ (v : Fin k ⊕ Fin (2 * k + 1)) (C : H.Walk v v), ZhanLongest.IsCummerbund C →\n    C.length = 2 * k ∧ ∀ x : Fin k, Sum.inl x ∈ C.support)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The displayed pair shares precisely these $k$ vertices",
+      "id": "shared",
+      "lean_fragment": "∃ (a b v : Fin k ⊕ Fin (2 * k + 1)) (P : H.Walk a b) (C : H.Walk v v),\n    ZhanLongest.IsDetour P ∧ ZhanLongest.IsCummerbund C ∧\n      P.support.toFinset ∩ C.support.toFinset = Finset.univ.image Sum.inl",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5d9fd446efbc61f14e36da711835a9d95d2370f8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records, for every connectivity of at least two, the exact connectivity of both examples, the lengths of their longest paths and cycles, the vertices these must contain and one extremal pair, together with the failure of two-colourability for the second example.",
+      "credit": "Examples and proof by Xingzhi Zhan in arXiv preprint 2612.14683, version 1.",
+      "motivation": "Can a longest path and a longest cycle of a highly connected graph share only as many vertices as the connectivity, even when the graph is not bipartite?",
+      "statement": "For every integer $k\\ge 2$, let $G$ be the complete bipartite graph $K_{k,2k+1}$ with parts $A$ of size $k$ and $B$ of size $2k+1$, and let $G'$ be obtained from $G$ by adding one edge between two vertices of $A$. Each of $G$ and $G'$ is $k$-connected but not $(k+1)$-connected; in each, every longest path and every longest cycle has exactly $2k$ edges and contains every vertex of $A$; in each, some longest path and some longest cycle have exactly the vertices of $A$ in common; and $G'$ is not bipartite.",
+      "title": "Sharpness examples for common vertices of a longest path and a longest cycle"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个不小于二的连通度陈述两个例子的确切连通度、最长路与最长圈的长度、它们必经的顶点以及一对达到极值的最长路与最长圈，并陈述第二个例子不可二着色。",
+      "credit": "例子及其证明出自詹兴致的 arXiv 预印本 2612.14683 第一版。",
+      "motivation": "高连通图中的一条最长路与一条最长圈，公共顶点能否只与连通度一样多，即使图不是二部图？",
+      "statement": "对每个整数 $k\\ge 2$，设 $G$ 为完全二部图 $K_{k,2k+1}$，其两部分 $A$、$B$ 分别有 $k$ 个和 $2k+1$ 个顶点，并设 $G'$ 由 $G$ 在 $A$ 的两个顶点之间添加一条边得到。则 $G$ 与 $G'$ 都是 $k$ 连通而非 $k+1$ 连通的；在每个图中，每条最长路与每条最长圈都恰有 $2k$ 条边且包含 $A$ 的全部顶点；在每个图中，存在一条最长路与一条最长圈，其公共顶点恰为 $A$ 的顶点；并且 $G'$ 不是二部图。",
+      "title": "最长路与最长圈公共顶点数的紧性例子"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A00F-ZhanLongestPathCycleSharpnessExamples",
+  "review_scope": {
+    "boundary_cases": "For $k=2$ the graphs are $K_{2,5}$ and $K_{2,5}$ with an edge inside the part of size two; the longest path has five vertices and the longest cycle four. The added edge joins the first two vertices of the part of size $k$, which exist because $k\\ge 2$.",
+    "correspondence": {
+      "conclusion": "For every integer $k\\ge 2$, both $K_{k,2k+1}$ and $K_{k,2k+1}$ with one edge added inside the part of size $k$ have connectivity exactly $k$, all their longest paths and cycles have $2k$ edges and contain the part of size $k$, some longest path and longest cycle meet exactly in that part, and the second graph is not bipartite.",
+      "correspondence": "The part $A$ is the left summand Fin k and the part $B$ is the right summand Fin (2k+1). The added edge $a_1a_2$ is the edge between the left vertices with indices zero and one. Connectivity exactly $k$ is $k$-connected and not $(k+1)$-connected. A path with $2k+1$ vertices has $2k$ edges, which is the walk length. Non-bipartiteness is the failure of two-colourability; the source exhibits a triangle.",
+      "definitions": "ZhanLongest.IsKConnected requires more than k vertices and connectivity of the subgraph induced on the complement of every vertex set of size below k. ZhanLongest.IsDetour is a path walk whose length bounds the length of every path walk of the graph, and ZhanLongest.IsCummerbund is a cycle walk whose length bounds the length of every cycle walk. Common vertices are the intersection of the two support finsets. ZhanLongest.SharpFor collects the connectivity, length, containment and extremal-pair conditions for one graph on the vertex type Fin k ⊕ Fin (2k+1).",
+      "hypotheses": "The integer $k$ is at least two.",
+      "reviewer": "site-review-fYhxDE8028olaW4BiqzdosEDrlRqsCbSp3Q8mCfkUBY",
+      "scope": "Both examples of Section 3 for every $k\\ge 2$, including the bounds for paths and cycles derived in the second paragraph.",
+      "source_statement": "Both graphs have connectivity exactly $k$. Every detour and every cummerbund must therefore contain all of $A$. The displayed pair shares precisely these $k$ vertices, since $P$ uses only the $b_i$ from $B$ and $C$ uses only the $d_i$."
+    },
+    "dependencies": "Uses Mathlib complete bipartite graphs, the supremum of simple graphs, single-edge graphs, walks, paths, cycles, induced subgraphs, connectivity and vertex colourings. Vertex connectivity is defined locally.",
+    "domains": "Graphs are finite and simple. A graph is $k$-connected when it has more than $k$ vertices and deleting any set of fewer than $k$ vertices leaves a connected graph. A detour is a path whose length is maximum among all paths of the graph, and a cummerbund is a cycle whose length is maximum among all cycles of the graph. Common vertices are counted once each.",
+    "nonvacuity": "The conclusion is a concrete conjunction about two explicit graphs for each $k\\ge 2$, with an existential that the displayed pair witnesses.",
+    "preparer": "site-publication-5d9fd446efbc61f14e36da711835a9d95d2370f8",
+    "reviewer": "site-review-fYhxDE8028olaW4BiqzdosEDrlRqsCbSp3Q8mCfkUBY",
+    "source_sha256": "004b637738b1bf179a45cb5564e792917b0f154335d93243672cd5324c76c7cd",
+    "target_digest": "1bd159d72a32e1e46f6ff0e5098f3ddce760434bbcbac2c741eb646cab4f2060"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingzhi Zhan"
+    ],
+    "locator": "Section 3, sharpness examples, pages 7 and 8",
+    "path": "README.md",
+    "prior_credit": "Xingzhi Zhan gave both examples and their proof in Section 3 of arXiv preprint 2612.14683, version 1.",
+    "revision": "5d9fd446efbc61f14e36da711835a9d95d2370f8",
+    "sha256": "004b637738b1bf179a45cb5564e792917b0f154335d93243672cd5324c76c7cd"
+  },
+  "source_digest": "004b637738b1bf179a45cb5564e792917b0f154335d93243672cd5324c76c7cd",
+  "sources": {
+    "README.md": {
+      "sha256": "004b637738b1bf179a45cb5564e792917b0f154335d93243672cd5324c76c7cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Paths\nimport Mathlib.Combinatorics.SimpleGraph.Maps\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Combinatorics.SimpleGraph.Operations\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\n\n/-- A finite simple graph is `k`-connected when it has more than `k` vertices and stays\nconnected after deleting any set of fewer than `k` vertices. -/\ndef ZhanLongest.IsKConnected {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  k < Fintype.card V ∧ ∀ S : Finset V, S.card < k → (G.induce ((↑S : Set V)ᶜ)).Connected\n\n/-- A detour is a path whose length is maximum among all paths of the graph. -/\ndef ZhanLongest.IsDetour {V : Type} {G : SimpleGraph V} {a b : V} (P : G.Walk a b) : Prop :=\n  P.IsPath ∧ ∀ (c d : V) (Q : G.Walk c d), Q.IsPath → Q.length ≤ P.length\n\n/-- A cummerbund is a cycle whose length is maximum among all cycles of the graph. -/\ndef ZhanLongest.IsCummerbund {V : Type} {G : SimpleGraph V} {v : V} (C : G.Walk v v) : Prop :=\n  C.IsCycle ∧ ∀ (u : V) (D : G.Walk u u), D.IsCycle → D.length ≤ C.length\n\n/-- The claims of the sharpness construction for a graph on the parts `A = Fin k` and\n`B = Fin (2 * k + 1)`: connectivity exactly `k`, every detour and every cummerbund has\nlength `2 * k` and contains all of `A`, and some detour and some cummerbund share\nexactly the vertices of `A`. -/\ndef ZhanLongest.SharpFor (k : ℕ) (H : SimpleGraph (Fin k ⊕ Fin (2 * k + 1))) : Prop :=\n  ZhanLongest.IsKConnected H k ∧ ¬ ZhanLongest.IsKConnected H (k + 1) ∧\n  (∀ (a b : Fin k ⊕ Fin (2 * k + 1)) (P : H.Walk a b), ZhanLongest.IsDetour P →\n    P.length = 2 * k ∧ ∀ x : Fin k, Sum.inl x ∈ P.support) ∧\n  (∀ (v : Fin k ⊕ Fin (2 * k + 1)) (C : H.Walk v v), ZhanLongest.IsCummerbund C →\n    C.length = 2 * k ∧ ∀ x : Fin k, Sum.inl x ∈ C.support) ∧\n  ∃ (a b v : Fin k ⊕ Fin (2 * k + 1)) (P : H.Walk a b) (C : H.Walk v v),\n    ZhanLongest.IsDetour P ∧ ZhanLongest.IsCummerbund C ∧\n      P.support.toFinset ∩ C.support.toFinset = Finset.univ.image Sum.inl\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∀ hk : 2 ≤ k,\n    ZhanLongest.SharpFor k (completeBipartiteGraph (Fin k) (Fin (2 * k + 1))) ∧\n    ZhanLongest.SharpFor k (completeBipartiteGraph (Fin k) (Fin (2 * k + 1)) ⊔\n      SimpleGraph.edge (Sum.inl ⟨0, by omega⟩) (Sum.inl ⟨1, by omega⟩)) ∧\n    ¬ (completeBipartiteGraph (Fin k) (Fin (2 * k + 1)) ⊔\n      SimpleGraph.edge (Sum.inl ⟨0, by omega⟩) (Sum.inl ⟨1, by omega⟩)).Colorable 2\n",
+    "state": "preparing",
+    "target_digest": "1bd159d72a32e1e46f6ff0e5098f3ddce760434bbcbac2c741eb646cab4f2060"
+  },
+  "target_id": "proposition"
+}
