@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "1bd159d72a32e1e46f6ff0e5098f3ddce760434bbcbac2c741eb646cab4f2060",
-      "source": {
-        "revision": "5d9fd446efbc61f14e36da711835a9d95d2370f8",
-        "path": "README.md",
-        "sha256": "004b637738b1bf179a45cb5564e792917b0f154335d93243672cd5324c76c7cd",
-        "authors": [
-          "Xingzhi Zhan"
-        ],
-        "locator": "Section 3, sharpness examples, pages 7 and 8",
-        "prior_credit": "Xingzhi Zhan gave both examples and their proof in Section 3 of arXiv preprint 2612.14683, version 1."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 2$, let $G$ be the complete bipartite graph $K_{k,2k+1}$ with parts $A$ of size $k$ and $B$ of size $2k+1$, and let $G'$ be obtained from $G$ by adding one edge between two vertices of $A$. Each of $G$ and $G'$ is $k$-connected but not $(k+1)$-connected; in each, every longest path and every longest cycle has exactly $2k$ edges and contains every vertex of $A$; in each, some longest path and some longest cycle have exactly the vertices of $A$ in common; and $G'$ is not bipartite.",
@@ -35,7 +23,43 @@
           "title": "最长路与最长圈公共顶点数的紧性例子",
           "value": "这些例子表明猜想中的界是最好的，在非二部图中也是如此。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For $k=2$ the graphs are $K_{2,5}$ and $K_{2,5}$ with an edge inside the part of size two; the longest path has five vertices and the longest cycle four. The added edge joins the first two vertices of the part of size $k$, which exist because $k\\ge 2$.",
+        "correspondence": {
+          "conclusion": "For every integer $k\\ge 2$, both $K_{k,2k+1}$ and $K_{k,2k+1}$ with one edge added inside the part of size $k$ have connectivity exactly $k$, all their longest paths and cycles have $2k$ edges and contain the part of size $k$, some longest path and longest cycle meet exactly in that part, and the second graph is not bipartite.",
+          "correspondence": "The part $A$ is the left summand Fin k and the part $B$ is the right summand Fin (2k+1). The added edge $a_1a_2$ is the edge between the left vertices with indices zero and one. Connectivity exactly $k$ is $k$-connected and not $(k+1)$-connected. A path with $2k+1$ vertices has $2k$ edges, which is the walk length. Non-bipartiteness is the failure of two-colourability; the source exhibits a triangle.",
+          "definitions": "ZhanLongest.IsKConnected requires more than k vertices and connectivity of the subgraph induced on the complement of every vertex set of size below k. ZhanLongest.IsDetour is a path walk whose length bounds the length of every path walk of the graph, and ZhanLongest.IsCummerbund is a cycle walk whose length bounds the length of every cycle walk. Common vertices are the intersection of the two support finsets. ZhanLongest.SharpFor collects the connectivity, length, containment and extremal-pair conditions for one graph on the vertex type Fin k ⊕ Fin (2k+1).",
+          "hypotheses": "The integer $k$ is at least two.",
+          "reviewer": "site-review-fYhxDE8028olaW4BiqzdosEDrlRqsCbSp3Q8mCfkUBY",
+          "scope": "Both examples of Section 3 for every $k\\ge 2$, including the bounds for paths and cycles derived in the second paragraph.",
+          "source_statement": "Both graphs have connectivity exactly $k$. Every detour and every cummerbund must therefore contain all of $A$. The displayed pair shares precisely these $k$ vertices, since $P$ uses only the $b_i$ from $B$ and $C$ uses only the $d_i$."
+        },
+        "dependencies": "Uses Mathlib complete bipartite graphs, the supremum of simple graphs, single-edge graphs, walks, paths, cycles, induced subgraphs, connectivity and vertex colourings. Vertex connectivity is defined locally.",
+        "domains": "Graphs are finite and simple. A graph is $k$-connected when it has more than $k$ vertices and deleting any set of fewer than $k$ vertices leaves a connected graph. A detour is a path whose length is maximum among all paths of the graph, and a cummerbund is a cycle whose length is maximum among all cycles of the graph. Common vertices are counted once each.",
+        "evidence": {
+          "audit_sha256": "53343fbedcce71d09a08acc5b8c17ef47879cdce52d6a0e816b9592b7e4aef9c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "57f8840f1ef11e422b40a19762a10cc05de8ac4efb90bd66af4a5043e73fcc3d"
+        },
+        "nonvacuity": "The conclusion is a concrete conjunction about two explicit graphs for each $k\\ge 2$, with an existential that the displayed pair witnesses.",
+        "preparer": "site-publication-5d9fd446efbc61f14e36da711835a9d95d2370f8",
+        "reviewer": "site-review-fYhxDE8028olaW4BiqzdosEDrlRqsCbSp3Q8mCfkUBY",
+        "source_sha256": "004b637738b1bf179a45cb5564e792917b0f154335d93243672cd5324c76c7cd",
+        "target_digest": "1bd159d72a32e1e46f6ff0e5098f3ddce760434bbcbac2c741eb646cab4f2060"
+      },
+      "source": {
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 3, sharpness examples, pages 7 and 8",
+        "path": "README.md",
+        "prior_credit": "Xingzhi Zhan gave both examples and their proof in Section 3 of arXiv preprint 2612.14683, version 1.",
+        "revision": "5d9fd446efbc61f14e36da711835a9d95d2370f8",
+        "sha256": "004b637738b1bf179a45cb5564e792917b0f154335d93243672cd5324c76c7cd"
+      },
+      "state": "ready",
+      "target_digest": "1bd159d72a32e1e46f6ff0e5098f3ddce760434bbcbac2c741eb646cab4f2060"
     }
   }
 }
